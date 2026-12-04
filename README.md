@@ -6,7 +6,7 @@
 再加上「prefill/decode 该不该拆开、前缀缓存做到 token 级能多命中多少、切分之后通信要付多少」
 这三个推理引擎现场真正在权衡的问题，串成一条可以在 CPU 上跑通、可以逐项对账的闭环。
 
-纯标准库实现，无第三方运行时依赖，`python3 -m pytest` 收 **362 项**：**359 passed + 3 skipped**（2026-11-13 本机实测；3 条 skip 是 C++ 对拍在缺 `g++/make` 时的环境降级，不是失败）。
+纯标准库实现，无第三方运行时依赖，`python3 -m pytest` 收 **366 项**：**363 passed + 3 skipped**（2026-11-13 本机实测；3 条 skip 是 C++ 对拍在缺 `g++/make` 时的环境降级，不是失败）。
 
 > 一个用于学习推理服务的 CPU 实验仓库，覆盖显存估算、块生命周期、调度模拟和流式度量。
 > 示例输出包含确定性模拟和本地 HTTP mock；真实 GPU 性能验证尚未完成。见 [能力边界](#能力边界)。
@@ -35,7 +35,7 @@ cd kv-serve-lab
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
-python3 -m pytest          # 362 collected: 359 passed, 3 skipped
+python3 -m pytest          # 366 collected: 363 passed, 3 skipped
 python3 examples/demo.py   # 四模块闭环，全程无 GPU
 ```
 
@@ -380,7 +380,7 @@ kv_serve_lab/
   pdsim/        # PD 分离 / 聚合 / 混合三形态的 goodput 模拟
   radix/        # token 级 radix 前缀树（对照块级 hash 缓存）
   comm/         # TP/PP 通信字节与流水线气泡
-tests/          # 362 项，全部 CPU 可跑（含 C++ 对拍，需 g++/make）
+tests/          # 366 项，全部 CPU 可跑（含 C++ 对拍，需 g++/make）
 examples/demo.py
 examples/pd_vs_agg.py            # 三形态 x 两档 SLO 的 goodput 表
 docs/superpowers/specs/2026-10-31-kv-serve-lab-design.md
@@ -390,7 +390,7 @@ docs/superpowers/specs/2026-11-01-expansion-design.md
 ## 测试
 
 ```bash
-python3 -m pytest                              # 362 collected: 359 passed, 3 skipped
+python3 -m pytest                              # 366 collected: 363 passed, 3 skipped
 python3 -m pytest tests/test_calibration.py -q  # 只看与真实引擎对账的那 11 项
 python3 -m pytest tests/test_pdsim.py -q        # 只看 PD 分离那 17 项
 python3 -m pytest tests/test_radix.py -q        # 只看 radix 前缀树那 41 项

@@ -50,6 +50,9 @@
 
 ## 待办 / 未做
 
-- [ ] `comm/`、`radix/`、`kvcalc/` 逐行边界审（本轮只确认有测试）。
+- [x] ~~comm/radix/kvcalc 逐行边界审~~ → 2026-12-04 补审：`comm/_positive_int` 拦非整数与 <1；
+  `radix.RadixCache(max_tokens<=0)` 抛 ValueError、`insert` 越界抛 `RadixCacheError`；
+  `kvcalc.ModelShape` 对缺失字段/非正维度/未知 dtype 全部显式 ValueError。**未发现新洞**，
+  关闭该项（仍以 366 项测试为回归网）。
 - [ ] ruff 61 条：先加配置再统一，或明确「不引入 ruff」。
 - [ ] 校准表：把 `vllm-calibration-excerpt.log` 的实测点与解析模型偏差落成可复算表（需真实 GPU）。
